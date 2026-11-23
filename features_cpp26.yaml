@@ -61,9 +61,10 @@ features:
       - GCC 14
       - Clang 17
       - Xcode 16.3
-      - tool: R++
+      - tool: R++ 2026.2
         status: unsupported
         issue: RSCPP-35928
+      - R++ 2026.3
     ftm:
       - name: __cpp_static_assert
         value: 202306L
@@ -1820,7 +1821,7 @@ features:
 
   - desc: "Allow `#line` before module declarations"
     paper: P3868
-    support: [Clang 21]
+    support: [Clang 21, R++ 2026.3]
 
   - desc: "Class template argument deduction for type template template parameters"
     paper: P3865

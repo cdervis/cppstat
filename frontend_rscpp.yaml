@@ -23,8 +23,10 @@ issue_tracker:
   url_template: "https://youtrack.jetbrains.com/issue/{id}"
 releases:
   - version: "2026.3"
-    released: TBD
-    refs: []
+    released: November 10, 2026
+    refs:
+      - title: Release notes
+        url: "https://blog.jetbrains.com/rscpp/2026/11/10/resharper-cpp-2026-3-class-layout-format-string-analysis-and-more/"
   - version: "2026.2"
     released: July 22, 2026
     refs:

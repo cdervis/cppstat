@@ -913,6 +913,7 @@ features:
       - Clang 15
       - MSVC 14.50
       - Xcode 15
+      - R++ 2026.3
 
   - desc: "Relaxing some `constexpr` restrictions"
     paper: P2448
