@@ -277,6 +277,9 @@ features:
   - desc: "[Variadic templates](https://cppreference.com/cpp/language/parameter_pack)"
     paper: [N2242, N2555]
     support:
+      - tool: GCC 4.3
+        status: partial
+        note: "In experimental C++0x mode, implements N2242 but not N2555's template-template parameter matching relaxation."
       - GCC 4.4
       - Clang 2.9
       - MSVC 12.0
