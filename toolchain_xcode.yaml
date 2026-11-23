@@ -574,3 +574,13 @@ infos:
       - https://developer.apple.com/documentation/xcode-release-notes/xcode-27_1-release-notes
       - https://developer.apple.com/xcode/system-requirements
       - https://apps.apple.com/us/app/xcode/id497799835
+
+  - name: Xcode 27.2
+    released: October 29, 2026
+    requires: macOS 26.6 (Tahoe)
+    apple_clang: 21.0.0 (clang-2100.4.1.1)
+    refs:
+      - https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes
+      - https://developer.apple.com/news/releases/?id=10192026g
+      - https://developer.apple.com/xcode/system-requirements
+      - https://apps.apple.com/us/app/xcode/id497799835
