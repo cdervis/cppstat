@@ -343,7 +343,8 @@ infos:
       - https://devblogs.microsoft.com/cppblog/msvc-version-1451-available/
 
   - name: MSVC 14.52
-    released: TBD
-    part_of: "Visual Studio 2026 TBD"
+    released: November 10, 2026
+    part_of: "Visual Studio 2026 version 18.12"
     refs:
       - https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes
+      - https://devblogs.microsoft.com/cppblog/msvc-build-tools-version-14-52-now-generally-available/
