@@ -12,7 +12,9 @@ features:
   - desc: "[Binary literals](https://cppreference.com/cpp/language/integer_literal)"
     paper: N3472
     support:
-      - GCC 4.3 (partial)
+      - tool: GCC 4.3
+        status: partial
+        note: "Available as a GNU extension; standard C++14 support begins with GCC 4.9."
       - GCC 4.9
       - Clang 2.9
       - MSVC 14.0
