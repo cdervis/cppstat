@@ -253,6 +253,7 @@ features:
     ftm:
       - name: __cpp_0o_octals
         value: 202611L
+    support: [GCC 17]
 
   - desc: "Deduced return types for defaulted operator functions"
     paper: P2952
@@ -263,6 +264,7 @@ features:
       - name: __cpp_break_label
         value: 202611L
     support:
+      - GCC 17
       - tool: Clang 24
         status: partial
         note: "Duplicate labels and labels in `template for` are not yet allowed."
