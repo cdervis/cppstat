@@ -203,6 +203,7 @@ features:
     ftm:
       - name: __cpp_lib_bitops
         value: 202607L
+    support: [GCC 17]
     keywords:
       [
         "std::bit_compress",
@@ -305,3 +306,7 @@ features:
         value: 202611L
       - name: __cpp_lib_simd_clmul
         value: 202611L
+    support:
+      - tool: GCC 17
+        status: partial
+        note: "No `std::simd` overloads provided."
