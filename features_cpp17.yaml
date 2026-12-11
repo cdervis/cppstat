@@ -628,14 +628,19 @@ features:
       - name: __cpp_lib_invoke
         value: 201411L
 
-  - desc: "`try_emplace()` and `insert_or_assign()` for `std::map` and `std::unordered_map`"
-    paper: N4279
+  - desc: "`try_emplace()` and `insert_or_assign()` for unique-keyed `std::map` and `std::unordered_map`"
+    paper: [N4279, LWG2464]
+    summary: "Adds map operations that insert only when a key is absent, or insert a value and replace it when the key already exists. The mapped type does not need a default value."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1 and 6.4 provide the overloads and no-move-on-hit behavior and define both feature-test macros; GCC 5.4 lacks the APIs."
+      - tool: Clang 3.7
+        note: "Clang 3.7/libc++ 3700 provides the overloads for both map types but lacks both feature-test macros. Clang 8.0/libc++ 8000 provides the runtime behavior and defines both macros."
+      - tool: MSVC 14.0
+        note: "MSVC 19.0 / STL 650 provides the overloads but lacks both feature-test macros. MSVC 19.20 / STL 142 provides the runtime behavior and defines both macros."
+      - tool: Xcode
+        note: "Apple lists N4279 without a minimum Xcode version. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 provides the runtime behavior and defines both feature-test macros."
     ftm:
       - name: __cpp_lib_map_try_emplace
         value: 201411L
