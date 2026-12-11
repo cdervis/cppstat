@@ -453,12 +453,14 @@ features:
 
   - desc: "Pack expansions in `using`-declarations"
     paper: P0195
+    summary: "Allow a `using` declaration to import several names at once or expand a list of base classes."
     support:
       - GCC 7
       - Clang 4
-      - MSVC 14.14
+      - tool: MSVC 14.14
+        note: "MSVC 19.14 supports the forms but omits `__cpp_variadic_using`; MSVC 19.20 defines it."
       - Xcode
-      - R++
+      - R++ 2018.2
     ftm:
       - name: __cpp_variadic_using
         value: 201611L
