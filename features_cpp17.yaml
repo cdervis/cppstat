@@ -1169,11 +1169,16 @@ features:
   - desc: "`std::gcd()` and `std::lcm()`"
     paper: P0295
     lib: true
+    summary: "Adds compile-time-capable integer `gcd` and `lcm` functions. They return zero when both inputs to `gcd`, or either input to `lcm`, are zero."
     support:
-      - GCC 7
-      - Clang 4
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 6.4 lacks the functions. GCC 7.1 supports the API, constexpr, mixed-type, and runtime behavior but lacks `__cpp_lib_gcd_lcm`; GCC 7.3, 7.5, and 8.1 define the `201606L` feature-test macro."
+      - tool: Clang 4
+        note: "Clang 3.9/libc++ lacks the functions; Clang 4.0 supports the API, constexpr operations, mixed types, and runtime behavior but lacks the macro. Clang 8.0/libc++ 8000 supports the API and defines `201606L`."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0295R0 at VS 2017 15.3 (MSVC 14.11). MSVC 19.10/toolset 14.10 lacks the functions; 19.14/toolset 14.14 supports the API and constexpr operations but lacks the macro; 19.20 supports the API and defines the `201606L` macro."
+      - tool: Xcode
+        note: "Apple's C++ support table lists P0295R0 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports API, constexpr, mixed-type, runtime, and `201606L` macro values."
     ftm:
       - name: __cpp_lib_gcd_lcm
         value: 201606L
