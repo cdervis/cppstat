@@ -379,6 +379,7 @@ features:
 
   - desc: "Standard and non-standard attributes (ignoring unknown attributes)"
     paper: P0283
+    summary: "Compilers ignore unrecognized attributes, including namespaced attributes, though they may still issue warnings."
     support:
       - GCC
       - Clang 3.9
