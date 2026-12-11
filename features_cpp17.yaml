@@ -344,10 +344,20 @@ features:
       - R++
 
   - desc: "Refining expression evaluation order for idiomatic C++"
-    paper: P0145
+    paper: [P0145, P0400]
+    summary: "Sets the order in which function calls, indexing, shifts, and assignments evaluate their parts. Overloaded operators follow the same order as built-in ones; argument order remains unspecified."
     support:
+      - tool: GCC 6.4
+        status: partial
+        note: "GCC 6.4 lacks the required sequencing for assignment, overloaded subscript, and overloaded shift expressions; GCC 7.1 supports it."
       - GCC 7
-      - Clang 4
+      - tool: Clang 3.9
+        status: partial
+        note: "Clang 3.9 lacks built-in left-before-right subscript ordering; Clang 4.0 supports it."
+      - tool: Clang 4
+        status: partial
+        note: "Under the MS ABI, Clang before 12 does not fully support constant evaluation of parameter destruction order for expression-form overloaded-operator calls."
+      - Clang 12
       - MSVC 14.14
       - Xcode
       - R++
