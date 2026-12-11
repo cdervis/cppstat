@@ -4,7 +4,7 @@ features:
     paper: P2287
     support:
       - GCC 17
-      - tool: R++
+      - tool: R++ 2026.3
         status: unsupported
         issue: RSCPP-37866
     ftm:
@@ -19,7 +19,7 @@ features:
     paper: P3668
     support:
       - Clang 24
-      - tool: R++
+      - tool: R++ 2026.3
         status: unsupported
         issue: RSCPP-37867
 
@@ -27,7 +27,7 @@ features:
     paper: P2953
     support:
       - GCC 17
-      - tool: R++
+      - tool: R++ 2026.3
         status: unsupported
         issue: RSCPP-37868
 
@@ -71,7 +71,7 @@ features:
     paper: P3822
     support:
       - GCC 17
-      - tool: R++
+      - tool: R++ 2026.3
         status: unsupported
         issue: RSCPP-37869
     ftm:
