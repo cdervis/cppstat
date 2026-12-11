@@ -292,11 +292,14 @@ features:
     paper: P0127
     summary: "Use `auto` to deduce non-type template parameter types."
     support:
-      - GCC 7
-      - Clang 4
-      - MSVC 14.14
+      - tool: GCC 7
+        note: "GCC 7.1 supports the feature in C++1z mode. GCC 7.1 and 8.1 define P0127R2's original `__cpp_template_auto=201606L`, but not the later SD-6 name `__cpp_nontype_template_parameter_auto`; the latter is present by GCC 9.1."
+      - tool: Clang 4
+        note: "Clang 4 supports the feature in C++1z mode. Clang 4 defines P0127R2's original `__cpp_template_auto=201606L`; the later SD-6 name `__cpp_nontype_template_parameter_auto` is absent through Clang 6 and present by Clang 7."
+      - tool: MSVC 14.14
+        note: "MSVC 14.14 supports the feature in `/std:c++17` mode but defines neither feature-test macro name; MSVC 14.51 defines `__cpp_nontype_template_parameter_auto=201606L`."
       - Xcode
-      - R++
+      - R++ 2018.2
     ftm:
       - name: __cpp_nontype_template_parameter_auto
         value: 201606L
