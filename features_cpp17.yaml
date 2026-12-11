@@ -846,12 +846,20 @@ features:
 
   - desc: "[Searchers](https://cppreference.com/cpp/functional#Searchers), `std::apply()` and `std::sample()`"
     paper: [P0220, P0253]
+    summary: "Adds ways to call a function with tuple elements, search using specialized search objects, and randomly select elements from a range."
     lib: true
     support:
-      - GCC 7
-      - Clang 16
-      - MSVC 14.13
-      - Xcode
+      - tool: GCC 7.1
+        status: partial
+        note: "libstdc++ exposes all three feature macros and supports `std::apply`, `std::sample`, and the searcher classes with pair-returning call operators, but lacks the `std::search(first, last, searcher)` overload. GCC 7.2 supports the full API."
+      - tool: GCC 7.2
+        note: "GCC 7.2 supports the full API, runtime behavior, and all three feature-test macros."
+      - tool: Clang 15
+        note: "Clang 15/libc++ supports the full API, runtime behavior, and all three feature-test macros."
+      - tool: MSVC 14.13
+        note: "MSVC 19.14 / toolset 14.14 supports the API but omits the feature-test macros; MSVC 19.20 supports the runtime behavior and defines all three macros."
+      - tool: Xcode
+        note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the API and runtime behavior and defines the feature-test macros."
     ftm:
       - name: __cpp_lib_apply
         value: 201603L
