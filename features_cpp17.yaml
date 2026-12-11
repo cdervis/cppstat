@@ -570,12 +570,17 @@ features:
 
   - desc: "`std::size()`, `std::empty()` and `std::data()`"
     paper: N4280
+    summary: "Provide `size`, `empty`, and `data` functions that work with containers, built-in arrays, and initializer lists."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.6
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1 and 6.4 provide the array, container, and initializer-list behavior and define the macro; GCC 5.4 lacks the functions. The `<vector>`-only header is supported by GCC 6.1."
+      - tool: Clang 3.6
+        note: "Clang 3.6/libc++ supports the core API and the `<vector>`-only header; Clang 3.5/libc++ lacks the functions. The macro is absent through Clang/libc++ 7.0 and present by 8.0."
+      - tool: MSVC 14.0
+        note: "Microsoft lists N4280 for Visual Studio 2015. MSVC 19.0 supports the core and `<vector>`-only header behavior; the macro is absent in 19.0 and 19.14 and present in 19.20."
+      - tool: Xcode
+        note: "Apple lists N4280 without a minimum Xcode version. Xcode 27.2 / Apple Clang 21.0 supports the core runtime, `<vector>`-only header, and macro values."
     ftm:
       - name: __cpp_lib_nonmember_container_access
         value: 201411L
