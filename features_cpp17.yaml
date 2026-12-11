@@ -1186,10 +1186,18 @@ features:
   - desc: "Replacement of class objects containing reference members (`std::launder()`)"
     paper: P0137
     lib: true
+    summary: "Adds `std::launder` for cases where an object is recreated in existing storage and an older pointer cannot safely be reused."
     support:
-      - GCC 7
-      - Clang 6
-      - MSVC 14.14
+      - tool: GCC 7
+        note: "libstdc++ 7.1 accepts `std::launder` and defines `__cpp_lib_launder=201606L`."
+      - tool: Clang 6
+        status: partial
+        note: "The P0137 pointer-ordering example was clarified by CWG 2749 in 2023. Clang 6–19.1 rejects it; Clang 20.1 and later accepts it."
+      - Clang 20
+      - tool: MSVC 14.14
+        status: partial
+        note: "MSVC 14.14 supports `std::launder` but rejects P0137’s `void*` pointer-ordering example; MSVC 14.51 accepts it."
+      - MSVC 14.51
       - Xcode
     ftm:
       - name: __cpp_lib_launder
