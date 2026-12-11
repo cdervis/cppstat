@@ -468,8 +468,15 @@ features:
   - desc: "Matching of `template` template-arguments excludes compatible templates"
     paper: P0522
     support:
-      - GCC 7
-      - Clang 4
+      - tool: GCC 7
+        status: partial
+        note: "GCC 7 enables the rule by default in C++17 mode. GCC 7.1 accepts the `FA<SI>` case that P0522R0 labels ill-formed, even with `pedantic errors enabled`."
+      - tool: Clang 4
+        status: partial
+        note: "Initially implemented in Clang 4 but disabled by default before Clang 19; use `-frelaxed-template-template-args`. Clang 4 does not define `__cpp_template_template_args` even with this flag. Clang 19 deprecated the flag, and Clang 21 removed it."
+      - tool: Clang 19
+        status: partial
+        note: "Clang enables P0522 by default starting in version 19. Clang 19.1, 20.1, 21.1, and 22.1 accept the `FA<SI>` case that P0522R0 marks ill-formed. The analogous `template<auto>` to `template<int>` case remains ill-formed."
       - MSVC 14.12
       - Xcode
       - tool: R++
