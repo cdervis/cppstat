@@ -892,13 +892,18 @@ features:
 
   - desc: "`constexpr` `std::addressof()`"
     paper: LWG2296
+    summary: "Allow `std::addressof` to be used in compile-time expressions while ensuring it returns an object’s actual address, even if `operator&` is overloaded."
     lib: true
     support:
       - GCC 7
-      - Clang
-      - MSVC 14.0
+      - tool: Clang 4
+        note: "Clang 3.5, 3.6, and 3.7/libc++ lack the constexpr `std::addressof` overload. Clang 4.0/libc++ provides it; the macro is absent through Clang 4.0 and present by Clang 8.0."
+      - tool: MSVC 14.0
+        note: "Microsoft lists LWG2296 in VS 2015 Update 3; MSVC 19.0 supports the constexpr operations in its default C++14 mode. The macro is absent in MSVC 19.14 and present in 19.20."
       - tool: Xcode 15
-        note: "Supported, but the feature-testing macro (`__cpp_lib_addressof_constexpr`) is not set."
+        note: "Xcode 15 provides the API but omits `__cpp_lib_addressof_constexpr`; Xcode 27.2 / Apple Clang 21.0.0 / libc++ 220106 provides the constexpr overload and defines the macro."
+      - tool: Xcode 27.2
+        note: "Apple Clang 21.0.0 / libc++ 220106 supports the constexpr actual-address behavior and defines `__cpp_lib_addressof_constexpr=201603L`."
     ftm:
       - name: __cpp_lib_addressof_constexpr
         value: 201603L
