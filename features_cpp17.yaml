@@ -1340,15 +1340,27 @@ features:
       - name: __cpp_lib_chrono
         value: 201611L
 
-  - desc: "`std::shared_ptr<T[]>`"
+  - desc: "Corrections to `shared_ptr` array support"
     paper: P0497
     lib: true
+    summary: "Corrects smart-pointer conversions and comparisons for arrays, and clarifies how array elements interact with `enable_shared_from_this`."
     support:
-      - GCC 5
-      - Clang 11
-      - MSVC 14.12
-      - tool: Xcode 15
-        note: "Supported, but the feature-testing macro (`__cpp_lib_shared_ptr_arrays`) is not set."
+      - tool: GCC 7.1
+        status: partial
+        note: "GCC 7.1 supports the `unique_ptr`/`shared_ptr` and converting `weak_ptr` constraints, array comparisons, and `enable_shared_from_this`, but reports `__cpp_lib_shared_ptr_arrays=201603` instead of `201611L`. GCC 9.1 reports `201611L`; GCC 8.5 still reports `201603`."
+      - tool: GCC 9.1
+        note: "GCC 9.1 supports the conversion, array-comparison, and `enable_shared_from_this` runtime behavior and reports `__cpp_lib_shared_ptr_arrays=201611L`."
+      - tool: Clang 11
+        status: partial
+        note: "Clang 10 and 11 with libc++ lack `unique_ptr` array conversions and array comparisons and do not define `__cpp_lib_shared_ptr_arrays`. Clang 11 also lacks the `enable_shared_from_this` behavior."
+      - tool: Clang 20
+        status: partial
+        note: "Clang 20.1/libc++ 200100 supports the conversions and comparisons and reports `__cpp_lib_shared_ptr_arrays=201611L`, but lacks the `enable_shared_from_this` behavior."
+      - tool: MSVC 14.12
+        note: "Microsoft lists P0497R0 at VS 2017 15.5/toolset 14.12. MSVC 19.14/toolset 14.14 supports the conversions and comparisons but lacks the required macro; MSVC 19.20/toolset 14.20 supports `enable_shared_from_this` and reports `201611L`."
+      - tool: Xcode 27.2
+        status: partial
+        note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the conversions and comparisons and reports `__cpp_lib_shared_ptr_arrays=201611L`, but lacks the `enable_shared_from_this` behavior. Apple's support table does not give the first release for P0497."
     ftm:
       - name: __cpp_lib_shared_ptr_arrays
         value: 201611L
