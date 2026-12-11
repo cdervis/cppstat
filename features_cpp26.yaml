@@ -755,6 +755,7 @@ features:
         status: partial
         note: "Constrained equality is not implemented."
       - tool: Clang 22
+        status: partial
         note: "The changes to `tuple`'s equality overload from P2165 are not yet implemented."
     ftm:
       - name: __cpp_lib_constrained_equality
