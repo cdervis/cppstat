@@ -1383,16 +1383,19 @@ features:
         value: 201611L
 
   - desc: "File system library (`std::filesystem` and `<filesystem>`)"
-    paper: [P0218, P0219, P0317, P0392, P0492]
-    summary: "Standard library for file and directory operations."
+    paper: [P0218, P0219, P0317, P0392, P0430, P0492]
+    summary: "Adds standard file, directory, and path operations, including path conversion and directory iteration."
     lib: true
     support:
       - tool: GCC 8
         note: "GCC 8.x requires linking with `-lstdc++fs`. Before GCC 8.3, `directory_entry::refresh(error_code&)` is not `noexcept`."
-      - Clang 7
+      - tool: Clang 7
+        status: partial
+        note: "Clang 7.0 with libc++ supports the C++17 filesystem API and `__cpp_lib_filesystem=201703L` behavior, but lacks `path::generic_format` from P0430R2."
       - MSVC 14.14
       - tool: Xcode 11
-        note: "Requires macOS 10.15, iOS 13, tvOS 13 or watchOS 6 or later."
+        status: partial
+        note: "Requires macOS 10.15, iOS 13, tvOS 13 or watchOS 6 or later. Apple's current table lists P0430R2 without a minimum Xcode release, so support for that paper at Xcode 11 is unverified."
     ftm:
       - name: __cpp_lib_filesystem
         value: 201703L
