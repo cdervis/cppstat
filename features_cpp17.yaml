@@ -488,13 +488,17 @@ features:
 
   - desc: "Template argument deduction for class templates ([CTAD](https://cppreference.com/cpp/language/class_template_argument_deduction))"
     paper: P0091
-    summary: "Deduce template arguments from constructor arguments."
+    summary: "Let the compiler infer a class template’s type arguments from the constructor arguments."
     support:
-      - GCC 7
-      - Clang 5
-      - MSVC 14.14
-      - Xcode
-      - R++
+      - tool: GCC 7
+        note: "GCC 7.1 supports implicit constructor deduction, copy deduction, and an explicit user-defined guide; GCC 6.4 rejects the guide syntax. The macro is `201606L` in GCC 7.1, `201611L` in GCC 8.1, and the C++17 value `201703L` by GCC 9.1."
+      - tool: Clang 5
+        note: "Clang 5.0 supports the same deduction support; Clang 4.0 rejects them. The macro is `201611L` in Clang 5.0 and 6.0, and the C++17 value `201703L` by Clang 7.0."
+      - tool: MSVC 14.14
+        note: "Microsoft lists P0091R3 at Visual Studio 2017 15.7. MSVC 19.14 supports deduction guides but does not define the feature-test macro; MSVC 19.10 rejects the guides, and MSVC 19.20 defines `__cpp_deduction_guides=201703L`."
+      - tool: Xcode
+        note: "Apple lists P0091R3 without a minimum Xcode version. Xcode 27.2 / Apple Clang 21.0 supports deduction guides, rejects them in C++14 mode, and defines `__cpp_deduction_guides=201703L` in C++17 mode."
+      - R++ 2018.2
     ftm:
       - name: __cpp_deduction_guides
         value: 201703L
