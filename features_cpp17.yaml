@@ -999,13 +999,21 @@ features:
 
   - desc: "`std::byte`"
     paper: P0298
-    summary: "A type for raw memory representation."
+    summary: "Adds `std::byte`, a distinct type for raw storage, with bitwise operations and explicit conversion to an integer."
     lib: true
     support:
-      - GCC 7
-      - Clang 5
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7.1
+        note: "GCC 7.1/libstdc++ 20170502 supports the type, bitwise and shift, constexpr, and representation/storage behavior, but lacks `__cpp_lib_byte`; GCC 7.3/libstdc++ 20180125 supports the `201603L` macro values. GCC 6.4 lacks `std::byte` and the macro."
+      - tool: Clang 5
+        note: "Clang 5.0/libc++ supports `std::byte`, its constexpr operations, and representation/storage behavior, but lacks `__cpp_lib_byte`; Clang 3.8, 3.9, and 4.0/libc++ lack `std::byte`. Clang 8.0/libc++ 8000 defines the feature-test macro."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0298R3 at Visual Studio 2017 15.3."
+      - tool: MSVC 14.14
+        note: "MSVC 19.14/toolset 14.14 supports the API and constexpr operation behavior, but `__cpp_lib_byte` is absent."
+      - tool: MSVC 14.20
+        note: "MSVC 19.20/toolset 14.20 supports the API, `201603L` macro, and representation/storage runtime behavior."
+      - tool: Xcode
+        note: "Xcode 27.2 / Apple Clang 21.0.0 / libc++ 220106 supports `std::byte`, defines its feature-test macro, and provides the specified representation and storage operations."
     ftm:
       - name: __cpp_lib_byte
         value: 201603L
