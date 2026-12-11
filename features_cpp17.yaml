@@ -1038,15 +1038,22 @@ features:
         value: 201606L
 
   - desc: "`std::any`"
-    paper: [P0220, P0032]
+    paper: [P0220, P0032, LWG2857]
+    summary: "Adds a type-safe container that can hold one value of any copyable type."
     lib: true
     support:
       - tool: GCC 7
-        note: "The feature-test macro is absent in GCC 7.1–7.2, reports `201603` in GCC 7.3–7.4 and 8.1–8.3, and reports `201606L` from GCC 7.5, 8.4 and 9.1."
-      - Clang 4
-      - MSVC 14.10
+        note: "GCC 6.4 lacks `<any>`. GCC 7.1 supports the API and runtime behavior, but the feature-test macro is absent in GCC 7.1–7.2, reports `201603` in GCC 7.3–7.4 and 8.1–8.3, and reports the standardized `201606L` from GCC 7.5, 8.4 and 9.1."
+      - tool: Clang 4
+        status: partial
+        note: "Clang 3.8 and 3.9 with libc++ lack `<any>`. Clang 4.0/libc++ provides the API, but `any::emplace` returns `void` contrary to C++17 LWG2857 and the macro is absent. Clang 5.0 has the corrected return type but lacks the macro; Clang 8.0/libc++ 8000 provides the API and defines the standardized `201606L` macro."
+      - Clang 8
+      - tool: MSVC 14.10
+        status: partial
+        note: "Microsoft lists the `<any>` Library Fundamentals component and P0032R3 at VS 2017 15.0 (MSVC 14.10); its aggregate P0220R1 entry is VS 2017 15.6. MSVC 19.10/toolset 14.10's `any::emplace` returns `void`, contrary to C++17 LWG2857, and the macro is absent. MSVC 19.14 supports API and LWG2857 return-type behavior but lacks the macro; MSVC 19.20 supports the API, LWG2857, runtime behavior, and the `201606L` macro."
+      - MSVC 14.20
       - tool: Xcode 10
-        note: "`bad_any_cast` and throwing `any_cast` overloads require macOS 10.13, iOS 12, tvOS 12 or watchOS 5 or later; back-deployment with `-fno-exceptions` aborts on failure."
+        note: "On Apple platforms, `bad_any_cast` and throwing `any_cast` overloads require macOS 10.13, iOS 12, tvOS 12, or watchOS 5 or later. With exceptions disabled, failures abort. Xcode 27.2 supports the API, the C++17 `emplace` return type, and the `201606L` feature-test macro."
     ftm:
       - name: __cpp_lib_any
         value: 201606L
