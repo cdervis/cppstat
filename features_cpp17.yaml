@@ -680,12 +680,17 @@ features:
 
   - desc: "`std::shared_mutex`"
     paper: N4508
+    summary: "Adds a reader-writer lock that allows multiple readers or one writer at a time. Timed locking remains available through a separate type."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1/libstdc++ provides `std::shared_mutex` but omits the macro; GCC 6.4 provides the API and `201505L` macro. The libstdc++ status table lists N4508 and the macro at GCC 6.1, so that macro omission is a discrepancy. GCC 5.4 lacks `std::shared_mutex`."
+      - tool: Clang 3.7
+        note: "libc++ lists N4508 complete from version 3.7. Clang 3.6 lacks the API; Clang 3.7/libc++ 3700 provides it. The macro is absent in Clang 3.7, 4.0, and 7.0, and present in Clang 8.0."
+      - tool: MSVC 14.0
+        note: "Microsoft lists N4508 in Visual Studio 2015 Update 2 for Windows 7 and later. MSVC 19.0 provides the behavior; the macro is absent in 19.0 and 19.14. MSVC 19.20 supports runtime and macro values."
+      - tool: Xcode 27.2
+        note: "Back-deployment to older OS versions requires `-fno-exceptions`; methods that throw on failure abort in that mode."
     ftm:
       - name: __cpp_lib_shared_mutex
         value: 201505L
