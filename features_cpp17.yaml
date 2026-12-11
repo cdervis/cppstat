@@ -329,10 +329,17 @@ features:
 
   - desc: "Replacement of class objects containing reference members"
     paper: P0137
+    summary: "Explains when storage can be reused, how unions switch between members, and how pointers and references relate to objects afterward."
     support:
       - GCC 7
-      - Clang 6
-      - MSVC 14.14
+      - tool: Clang 6
+        status: partial
+        note: "The P0137 pointer-ordering example was clarified by CWG 2749 in 2023. Clang 6–19.1 rejects it; Clang 20.1 and later accepts it."
+      - Clang 20
+      - tool: MSVC 14.14
+        status: partial
+        note: "MSVC 14.14 supports `std::launder` but rejects P0137’s `void*` pointer-ordering example; MSVC 14.51 accepts it."
+      - MSVC 14.51
       - Xcode
       - R++
 
