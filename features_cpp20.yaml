@@ -508,7 +508,9 @@ features:
     summary: "Capture parameter packs in lambda expressions."
     support:
       - tool: GCC 9
+        status: partial
         note: "Reference pack init-captures are spelled `...&name = init`. The corrected `&...name = init` (P2095) is accepted from GCC 10, which rejects the old spelling."
+      - GCC 10
       - Clang 9
       - MSVC 14.22
       - Xcode 11.4
