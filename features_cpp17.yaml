@@ -548,13 +548,22 @@ features:
         value: 201411L
 
   - desc: "`std::uncaught_exceptions()`"
-    paper: N4259
+    paper: [N4152, N4259]
+    summary: "Report how many exceptions are currently being processed, so code can detect when an exception is being handled. The older yes-or-no query is deprecated."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1 and 6.4 provide the signature and nested-exception runtime behavior and define the feature-test macro; GCC 5.4 lacks the function."
+      - tool: Clang 3.7
+        status: partial
+        note: "Clang 3.7/libc++ provides the signature; Clang 3.6/libc++ lacks the function. The nested-exception runtime behavior is supported starting with Clang 8/libc++. The macro is absent in the Clang/libc++ 3.6–7.0 versions and present at 8.0."
+      - Clang 8
+      - tool: MSVC 14.0
+        status: partial
+        note: "MSVC 19.0 provides the signature; nested-exception runtime behavior is supported by MSVC 19.51. The macro is absent in MSVC 19.0 and 19.14 and present by 19.20."
+      - MSVC 14.51
+      - tool: Xcode
+        note: "Apple lists N4259 without a minimum Xcode version. Xcode 27.2 / Apple Clang 21.0 supports the signature, nested-exception runtime, and macro values."
     ftm:
       - name: __cpp_lib_uncaught_exceptions
         value: 201411L
