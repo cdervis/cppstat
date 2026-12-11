@@ -980,12 +980,19 @@ features:
 
   - desc: "3-argument overload of `std::hypot()`"
     paper: P0030
+    summary: "Adds a three-argument `std::hypot` function for calculating a 3D distance."
     lib: true
     support:
-      - GCC 7
-      - Clang 3.9
-      - MSVC 14.14
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 7.1/libstdc++ 20170502 supports all three overload signatures, the feature-test macro, and basic runtime cases; GCC 6.4 lacks the overloads and macro. Infinity and NaN handling is not specified by C++17."
+      - tool: Clang 3.9
+        note: "Clang 3.9.0/libc++ 3900 supports all three overload signatures and basic runtime cases, but the macro is absent. Clang 3.8.0/libc++ 3800 lacks the overloads and macro; Clang 8.0/libc++ 8000 supports the feature-test macro. C++17 does not specify undue-overflow guarantees for this overload."
+      - tool: MSVC 14.14
+        note: "MSVC 19.14/toolset 14.14 supports all three overloads but lacks the feature-test macro."
+      - tool: MSVC 14.20
+        note: "MSVC 19.20/toolset 14.20 supports the overload, feature-test macro, and basic runtime behavior."
+      - tool: Xcode
+        note: "Apple's C++ support table lists P0030R1 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0.0 / libc++ 220106 supports the overload, feature-test macro, and basic runtime behavior."
     ftm:
       - name: __cpp_lib_hypot
         value: 201603L
