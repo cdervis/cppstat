@@ -364,13 +364,15 @@ features:
 
   - desc: "Proposed wording for structured bindings"
     paper: P0217
-    summary: "Decompose objects into named variables."
+    summary: "Allow an object to be split into named variables for its array elements, tuple elements, or eligible public data members. Reference and const qualifiers control how the object is accessed."
     support:
       - GCC 7
       - Clang 4
-      - MSVC 14.11
-      - Xcode
-      - R++
+      - tool: MSVC 14.11
+        note: "MSVC 14.14 supports structured bindings but omits `__cpp_structured_bindings`; MSVC 14.51 defines it."
+      - tool: Xcode
+        note: "Xcode 27.2 defines `__cpp_structured_bindings=202411L`, which is above the C++17 baseline of 201606L."
+      - R++ 2017.3
     ftm:
       - name: __cpp_structured_bindings
         value: 201606L
