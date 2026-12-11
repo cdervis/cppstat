@@ -1151,12 +1151,17 @@ features:
 
   - desc: "`std::has_unique_object_representations`"
     paper: P0258
+    summary: "Adds a trait that reports whether equal values of a type always have the same underlying representation. Results for scalar types depend on the implementation."
     lib: true
     support:
-      - GCC 7
-      - Clang 6
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 6.4 lacks the trait. GCC 7.1 supports the trait behavior and defines `__cpp_lib_has_unique_object_representations=201606L`; the observed scalar results are `int=true` and `float=false`, which are implementation-defined."
+      - tool: Clang 6
+        note: "With libc++, Clang 5.0 lacks the trait. Clang 6.0 supports the trait behavior but lacks the feature-test macro; Clang 8.0/libc++ 8000 supports the feature and defines `201606L`. The scalar results are `int=true` and `float=false`."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0258R2 at VS 2017 15.3 (MSVC 14.11). MSVC 19.10/toolset 14.10 lacks the trait; MSVC 19.14/toolset 14.14 supports the trait behavior but lacks the macro; MSVC 19.20 supports the API and runtime behavior and defines `201606L`. The scalar results are `int=true` and `float=false`."
+      - tool: Xcode
+        note: "Apple's C++ support table lists P0258R2 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the semantic, runtime, and `201606L` macro values; the scalar results are `int=true` and `float=false`."
     ftm:
       - name: __cpp_lib_has_unique_object_representations
         value: 201606L
