@@ -417,13 +417,15 @@ features:
 
   - desc: "`inline` variables"
     paper: P0386
-    summary: "Variables can be `inline`, allowing definition in headers."
+    summary: "Allow the same variable definition in multiple source files while keeping it a single object. Static `constexpr` class members are implicitly inline; namespace-scope `constexpr` variables are not."
     support:
       - GCC 7
-      - Clang 3.9
-      - MSVC 14.12
+      - tool: Clang 3.9
+        note: "Clang 3.9 supports inline variables but omits `__cpp_inline_variables`; Clang 4.0 defines it at 201606L."
+      - tool: MSVC 14.12
+        note: "MSVC 19.14 supports inline variables but omits the feature-test macro; MSVC 19.20 defines it."
       - Xcode
-      - R++
+      - R++ 2017.3
     ftm:
       - name: __cpp_inline_variables
         value: 201606L
