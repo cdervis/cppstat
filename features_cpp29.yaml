@@ -107,9 +107,7 @@ features:
     paper: P3540
     support:
       - GCC 17
-      - tool: R++ 2026.3
-        status: full
-        issue: RSCPP-37875
+      - R++ 2026.3
     ftm:
       - name: __cpp_pp_embed
         value: 202606L
