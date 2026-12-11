@@ -404,13 +404,16 @@ features:
 
   - desc: "Init-statements for `if` and `switch`"
     paper: P0305
-    summary: "Initialize variables within if/switch statements."
+    summary: "Allow a declaration before an `if` or `switch` condition. Its variables remain available in the condition and branches until the statement ends; this also works with `if constexpr`."
     support:
       - GCC 7
       - Clang 3.9
-      - MSVC 14.11
+      - tool: MSVC 14.11
+        status: partial
+        note: "MSVC 19.14 supports ordinary `if`/`switch` init-statements but has a template-context bug with `if constexpr`; MSVC 19.20 supports that case."
+      - MSVC 14.20
       - Xcode
-      - R++
+      - R++ 2017.2
 
   - desc: "`inline` variables"
     paper: P0386
