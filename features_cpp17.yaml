@@ -1365,14 +1365,19 @@ features:
       - name: __cpp_lib_shared_ptr_arrays
         value: 201611L
 
-  - desc: "`constexpr` `std::char_traits`"
+  - desc: "More `constexpr` operations for `std::char_traits`"
     paper: P0426
     lib: true
+    summary: "Allows more character comparison and search operations to run at compile time. This does not make `std::string` itself usable at compile time."
     support:
-      - GCC 8
-      - Clang 4
-      - MSVC 14.14
-      - Xcode
+      - tool: GCC 7.3
+        note: "GCC 7.1 and 7.2 lack the constexpr string APIs; GCC 7.3, 7.4, 7.5, 8.1, 8.5, and 9.1 provide them. GCC's status table lists P0426 from 8.1. Macro values vary: `__cpp_lib_constexpr_string` is absent in GCC 7.3–7.5, 8.1–8.4, and 9.1–9.3, and equals `201611L` in 8.5 and 9.4–9.5."
+      - tool: Clang 4
+        note: "Clang 3.9/libc++ lacks the constexpr string operations; Clang 4.0 and 20.1 support them for all four standard character types. The standardized `__cpp_lib_constexpr_string` macro is absent in both releases. libc++ lists P0426 as complete since version 4."
+      - tool: MSVC 14.14
+        note: "Microsoft lists P0426R1 at VS 2017 15.7/toolset 14.14. MSVC 19.14, 19.20, 19.30, 19.50, and 19.51 support the constexpr string operations for all four character types, but do not define `__cpp_lib_constexpr_string` in C++17 mode."
+      - tool: Xcode 27.2
+        note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the constexpr operations for all four character types, but `<string>` does not define `__cpp_lib_constexpr_string`. Apple's current C++ support table lists P0426R1 without a minimum Xcode release."
     ftm:
       - name: __cpp_lib_constexpr_string
         value: 201611L
