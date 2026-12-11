@@ -432,10 +432,21 @@ features:
 
   - desc: "Removing deprecated exception specifications from C++17"
     paper: P0003
+    summary: "Removes specifications such as `throw(T)`, which listed possible exceptions. The deprecated `throw()` form remains an alias for `noexcept(true)`; violating it terminates the program."
     support:
+      - tool: GCC 6.4
+        status: partial
+        note: "GCC 6.4 accepts `throw(int)` as a C++17 extension; a violating `throw()` still calls `unexpected`."
       - GCC 7
-      - Clang 4
-      - MSVC 14.12
+      - tool: Clang 3.9
+        status: partial
+        note: "Clang 3.8 and 3.9 accept `throw(int)` as a C++17 extension."
+      - tool: Clang 4
+        status: partial
+        note: "Clang 4 rejects `throw(int)` but still calls `unexpected` when a `throw()` specification is violated; Clang 5 and later terminate as required."
+      - Clang 5
+      - tool: MSVC 14.12
+        note: "MSVC accepts `throw(int)` as an extension; `/W4 /WX` treats warning C5040 as an error."
       - Xcode
       - R++
     keywords: ["throw()"]
