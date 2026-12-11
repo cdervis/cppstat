@@ -389,13 +389,15 @@ features:
 
   - desc: "`constexpr if` statements"
     paper: P0292
-    summary: "Compile-time conditional compilation within functions."
+    summary: "Choose a branch at compile time using a constant condition. In templates, the unused branch is not instantiated once the condition is known."
     support:
       - GCC 7
-      - Clang 3.9
-      - MSVC 14.11
+      - tool: Clang 3.9
+        note: "Clang 3.9 supports `if constexpr` but omits `__cpp_if_constexpr`; Clang 4.0 defines it at 201606L."
+      - tool: MSVC 14.11
+        note: "MSVC 14.14 supports `if constexpr` but omits the feature-test macro; MSVC 14.20 defines it."
       - Xcode
-      - R++
+      - R++ 2017.3
     ftm:
       - name: __cpp_if_constexpr
         value: 201606L
