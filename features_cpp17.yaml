@@ -1112,16 +1112,22 @@ features:
       - Xcode
 
   - desc: "`std::variant`"
-    paper: [P0088, P0393, P0510]
-    summary: "Type-safe discriminated union."
+    paper: [P0088, P0032, P0393, P0510, LWG2857]
+    summary: "Adds a type-safe container that holds one value from a fixed set of types."
     lib: true
     support:
       - tool: GCC 7
         note: "The feature-test macro is absent in GCC 7.1–7.2, reports `201603` in GCC 7.3–7.4 and 8.1–8.3, and reports `201606L` from GCC 7.5, 8.4 and 9.1."
-      - Clang 4
-      - MSVC 14.10
+      - tool: Clang 4
+        status: partial
+        note: "Clang 3.8 and 3.9 with libc++ lack `<variant>`. Clang 4.0/libc++ provides the API but `variant::emplace` returns `void`, contrary to C++17 LWG2857, and the feature-test macro is absent. Clang 5.0 supports the API, the LWG2857 return type, and runtime behavior but lacks the macro; Clang 8.0/libc++ 8000 supports the API, LWG2857, runtime behavior, and the `201606L` macro."
+      - Clang 8
+      - tool: MSVC 14.10
+        status: partial
+        note: "Microsoft lists P0032R3 at VS 2017 15.0 (MSVC 14.10) and aggregate P0220R1 at VS 2017 15.6. MSVC 19.10/toolset 14.10's `variant::emplace` returns `void`, contrary to C++17 LWG2857, and the macro is absent. MSVC 19.14 supports API and LWG2857 return-type behavior but lacks the macro; MSVC 19.20 supports the API, LWG2857, runtime behavior, and the `201606L` macro."
+      - MSVC 14.20
       - tool: Xcode 10
-        note: "`bad_variant_access` and throwing `get` and `visit` calls require macOS 10.13, iOS 11, tvOS 11 or watchOS 4 or later; back-deployment with `-fno-exceptions` aborts on failure."
+        note: "On Apple platforms, `bad_variant_access` and throwing `get` and `visit` calls require macOS 10.13, iOS 11, tvOS 11, or watchOS 4 or later. With exceptions disabled, failures abort. Xcode 27.2 supports the API and the C++17 `emplace` return type; its `__cpp_lib_variant=202102L` value is above the C++17 baseline."
     ftm:
       - name: __cpp_lib_variant
         value: 201606L
