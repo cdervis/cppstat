@@ -334,6 +334,8 @@ infos:
     part_of: "Visual Studio 2026 version 18.0"
     refs:
       - https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes
+      - https://devblogs.microsoft.com/cppblog/upgrading-c-projects-to-visual-studio-2026/
+      - https://github.com/microsoft/STL/releases/tag/msvc-build-tools-14.50
 
   - name: MSVC 14.51
     released: May 12, 2026
@@ -343,6 +345,8 @@ infos:
     refs:
       - https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes
       - https://devblogs.microsoft.com/cppblog/msvc-version-1451-available/
+      - https://devblogs.microsoft.com/cppblog/upgrading-c-projects-to-visual-studio-2026/
+      - https://github.com/microsoft/STL/releases/tag/msvc-build-tools-14.51
 
   - name: MSVC 14.52
     released: November 10, 2026
@@ -352,3 +356,5 @@ infos:
     refs:
       - https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes
       - https://devblogs.microsoft.com/cppblog/msvc-build-tools-version-14-52-now-generally-available/
+      - https://devblogs.microsoft.com/cppblog/upgrading-c-projects-to-visual-studio-2026/
+      - https://github.com/microsoft/STL/releases/tag/msvc-build-tools-14.52
