@@ -664,12 +664,16 @@ features:
 
   - desc: "`std::bool_constant`"
     paper: N4389
+    summary: "Adds a reusable true-or-false type for compile-time decisions."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1/libstdc++ provides the alias and interface and defines `__cpp_lib_bool_constant=201505L`; GCC 5.4 lacks the alias and macro."
+      - tool: Clang 3.7
+        note: "libc++ lists N4389 complete from version 3.7. Clang 3.7/libc++ 3700 provides the alias but lacks the macro; it is also absent in Clang 4.0 and 7.0, and present in Clang 8.0."
+      - tool: MSVC 14.0
+        note: "MSVC 19.0 (14.00.24210) supports the alias but lacks the macro; it is absent in MSVC 19.14 and present in 19.20."
+      - Xcode 27.2
     ftm:
       - name: __cpp_lib_bool_constant
         value: 201505L
