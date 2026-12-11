@@ -307,13 +307,21 @@ features:
 
   - desc: "Guaranteed copy elision"
     paper: P0135
-    summary: "Certain copies must be elided, not just allowed."
+    summary: "Initialize same-type temporary values directly, without making a copy. The compiler may also skip copies when returning a named local."
     support:
-      - GCC 7
-      - Clang 4
-      - MSVC 14.13
+      - tool: GCC 7
+        note: "GCC 7.1 supports direct and nested prvalue behavior in C++1z mode. The standardized `__cpp_guaranteed_copy_elision` macro is absent in GCC 7.1 and 8.1, and present by GCC 9.1."
+      - tool: Clang 4
+        note: "Clang 4 supports direct and nested prvalue behavior in C++1z mode. The standardized `__cpp_guaranteed_copy_elision` macro is absent through Clang 6, and present by Clang 7."
+      - tool: MSVC 14.13
+        note: "Microsoft lists P0135R1 at Visual Studio 2017 15.6, mapped to MSVC 14.13. "
+      - tool: MSVC 14.14
+        status: partial
+        note: "In `/std:c++17` mode, MSVC 14.14 accepts Microsoft's `return {};` factory chain but rejects `NoMove object = NoMove{}` and `NoMove factory() { return NoMove{}; }` when copy/move constructors are deleted (C2280). GCC 7.1, Clang 4.0, and MSVC 14.51 accept these cases. MSVC 14.14 does not define the feature-test macro."
+      - tool: MSVC 14.51
+        note: "MSVC 14.51 accepts direct and nested prvalue behavior and defines `__cpp_guaranteed_copy_elision=201606L`."
       - Xcode
-      - R++
+      - R++ 2018.2
     ftm:
       - name: __cpp_guaranteed_copy_elision
         value: 201606L
