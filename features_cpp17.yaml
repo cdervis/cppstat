@@ -1306,11 +1306,19 @@ features:
   - desc: "`std::shared_ptr` and `std::weak_ptr` with array support"
     paper: P0414
     lib: true
+    summary: "Allows `shared_ptr` and `weak_ptr` to refer to arrays, with array access and conversions between compatible array types."
     support:
-      - GCC 7
-      - Clang 11
-      - MSVC 14.12
-      - Xcode 12
+      - tool: GCC 7
+        note: "GCC 7.1 supports the shared-array API, weak-array ownership, bounded-to-unbounded conversion, and runtime destruction behavior; GCC 6.4 lacks the array API."
+      - tool: Clang 11
+        status: partial
+        note: "Clang 11.0.0/libc++ 11000 supports the basic `shared_ptr` array API, but lacks `weak_ptr<T[]>` construction and `lock()`, accepts an invalid `shared_ptr<Derived[]>` to `shared_ptr<Base[]>` conversion, and rejects a valid bounded-to-unbounded cv-qualified `weak_ptr` conversion. Clang 10 lacks the array API. libc++ marks P0414 complete in v11 despite these gaps."
+      - tool: Clang 20
+        note: "Clang 20.1/libc++ 200100 supports the shared/weak array API, conversions, and runtime behavior."
+      - tool: MSVC 14.12
+        note: "Microsoft lists P0414R2 at VS 2017 15.5/toolset 14.12. MSVC 19.10/toolset 14.10 lacks the array API; MSVC 19.14/toolset 14.14 supports the array API and conversions."
+      - tool: Xcode 12
+        note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the shared/weak array API and runtime behavior."
 
   - desc: "`constexpr` for all member functions of `chrono::duration` and `chrono::time_point`"
     paper: P0505
