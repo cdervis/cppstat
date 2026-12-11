@@ -1546,7 +1546,7 @@ features:
     lib: true
     support:
       - tool: GCC 7.1
-        note: "GCC 15 emits deprecation warnings for `std::wstring_convert` and `std::wbuffer_convert`, but not the `<codecvt>` facets; tested earlier versions emit no warnings for these facilities."
+        note: "GCC 15 emits deprecation warnings for `std::wstring_convert` and `std::wbuffer_convert`, but not the `<codecvt>` facets; earlier versions emit no warnings for these facilities."
       - Clang 15
       - MSVC 14.12
 
