@@ -910,12 +910,28 @@ features:
 
   - desc: "`constexpr` for `std::reverse_iterator`, `std::move_iterator`, `std::array` and range access"
     paper: P0031
+    summary: "Allow more `std::array`, iterator, and range operations to run at compile time. Array comparisons, swapping, filling, and algorithms are not included."
     lib: true
     support:
-      - GCC 7
-      - Clang 4
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7.1
+        status: partial
+        note: "In GCC 7.1 and 7.2, `std::advance` is not constexpr because libstdc++ calls non-constexpr `__iterator_category`; the feature-test macro is present. GCC 7.3 supports the constexpr APIs across all four feature areas."
+      - tool: GCC 7.3
+        note: "GCC 7.3 supports the constexpr API across all four feature areas and defines `__cpp_lib_array_constexpr=201603L`."
+      - tool: Clang 4
+        status: partial
+        note: "Clang 4.0/libc++ 4000 supports constexpr array and reverse/move iterator operations, but `std::next` is not constexpr and the macro is absent. Clang 8.0/libc++ 8000 supports the full constexpr API and defines `__cpp_lib_array_constexpr=201603L`."
+      - tool: Clang 8
+        note: "Clang 8.0/libc++ 8000 supports the constexpr API across all four feature areas and defines `__cpp_lib_array_constexpr=201603L`."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0031R0 at Visual Studio 2017 15.3; full constexpr API support and `__cpp_lib_array_constexpr=201603L` are present by MSVC 19.20/toolset 14.20."
+      - tool: MSVC 14.14
+        status: partial
+        note: "MSVC 19.14/toolset 14.14 supports constexpr `std::array` operations but not constexpr range-iterator operations; the macro is absent."
+      - tool: MSVC 14.20
+        note: "MSVC 19.20/toolset 14.20 supports the constexpr API across all four feature areas and defines `__cpp_lib_array_constexpr=201603L`."
+      - tool: Xcode 27.2
+        note: "Apple's C++ support table lists P0031R0 without a minimum Xcode release. Xcode 27.2 supports the constexpr APIs in all four feature areas and defines `__cpp_lib_array_constexpr=201603L`."
     ftm:
       - name: __cpp_lib_array_constexpr
         value: 201603L
