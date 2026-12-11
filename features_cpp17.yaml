@@ -938,12 +938,21 @@ features:
 
   - desc: "`constexpr` `std::atomic::is_always_lock_free`"
     paper: P0152
+    summary: "Adds a compile-time property indicating whether operations on an atomic type are always lock-free. Its value depends on the implementation."
     lib: true
     support:
-      - GCC 7
-      - Clang 3.9
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 7.1/libstdc++ 20170502 supports constant-expression behavior for `bool`, `int`, pointer, `float`, and a trivially copyable user type, and defines the feature-test macro; GCC 6.4 lacks the member and macro."
+      - tool: Clang 3.9
+        note: "Clang 3.9.0/libc++ 3900 supports the constant-expression behavior and feature-test macro; Clang 3.8.0/libc++ 3800 lacks the member and macro."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0152R1 at Visual Studio 2017 15.3; MSVC 19.14/toolset 14.14 supports the API but omits the feature-test macro, while MSVC 19.20/toolset 14.20 defines `__cpp_lib_atomic_is_always_lock_free=201603L`."
+      - tool: MSVC 14.14
+        note: "MSVC 19.14/toolset 14.14 supports the API but omits the feature-test macro."
+      - tool: MSVC 14.20
+        note: "MSVC 19.20/toolset 14.20 supports the API and defines `__cpp_lib_atomic_is_always_lock_free=201603L`."
+      - tool: Xcode
+        note: "Apple's C++ support table lists P0152R1 without a minimum Xcode release. Xcode 27.2 supports the constexpr API and defines the feature-test macro; the reported lock-free value depends on type and implementation."
     ftm:
       - name: __cpp_lib_atomic_is_always_lock_free
         value: 201603L
