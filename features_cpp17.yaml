@@ -650,13 +650,17 @@ features:
         desc: "`std::unordered_map::try_emplace()` and `std::unordered_map::insert_or_assign()`"
 
   - desc: "Improving `std::pair` and `std::tuple`"
-    paper: N4387
+    paper: [N4387, LWG2367]
+    summary: "Make pair and tuple constructors accept only values their element types can create. Converting constructors are explicit when needed, and default construction is limited to types whose elements can be default-constructed."
     lib: true
     support:
-      - GCC 6
-      - Clang 4
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1/libstdc++ supports the pair/tuple constructor and LWG 2367 trait behavior; GCC 5.4 does not support the explicit-element, non-copyable-pair, and tuple conversion cases."
+      - tool: Clang 4
+        note: "Clang 4.0/libc++ 4000 supports the runtime behavior. Clang 3.7/libc++ 3700 does not support construction of a pair with a non-copyable element and does not constrain the default-constructor trait query required by LWG 2367."
+      - tool: MSVC 14.0
+        note: "Microsoft lists N4387 and LWG 2367 at Visual Studio 2015 Update 2. MSVC 19.0 / STL 650 provides the pair/tuple constructors and trait behavior; later releases support the runtime behavior."
+      - Xcode 27.2
 
   - desc: "`std::bool_constant`"
     paper: N4389
