@@ -1256,36 +1256,48 @@ features:
   - desc: "Elementary string conversions (`std::to_chars()` and `std::from_chars()`)"
     paper: [P0067, P0682]
     lib: true
+    summary: "Adds numeric conversions between numbers and text that do not depend on locale or allocate memory. Floating-point output can use the shortest text that converts back to the same value."
     support:
       - tool: GCC 8
         status: partial
-        note: "No support for floating-point types, only integer types."
-      - GCC 11
+        note: "GCC 8.1/libstdc++ provides the integer overloads only; floating-point overloads and `__cpp_lib_to_chars` are absent. GCC 11.1/libstdc++ supports API for integer, `float`, `double`, and `long double` input/output and defines `__cpp_lib_to_chars >= 201611L`; GCC's status table records floating-point support since 11.1 and integer support since 8.1."
+      - tool: GCC 11
+        note: "GCC 11.1 is the first libstdc++ release listed with floating-point support; GCC's status table records `__cpp_lib_to_chars >= 201611L`."
       - tool: Clang 7
         status: partial
-        note: "Adds `std::to_chars()` and `std::from_chars()` support for integer types."
+        note: "Clang 7.0/libc++ supports integer `to_chars` and `from_chars`; floating-point overloads and `__cpp_lib_to_chars` are absent. libc++ documents integer support since v7."
       - tool: Clang 14
         status: partial
-        note: "Adds only `std::to_chars()` support for `float` and `double`."
+        note: "Clang 14.0/libc++ supports `float` and `double` `to_chars` but not `from_chars`. The library also declares `to_chars(long double)`, whose implementation narrows to `double` when `long double` has greater precision; the feature-test macro is absent."
       - tool: Clang 20
         status: partial
-        note: "Adds `std::from_chars()` support for `float` and `double`. Support is complete except for `long double`.\n\nIn total, the current status is:\n\n| Type             | `to_chars` | `from_chars` |\n|------------------|------------|--------------|\n| integers         | libc++ 7   | libc++ 7     |\n| `float`/`double` | libc++ 14  | libc++ 20    |\n| `long double`    | narrows to `double` | unavailable |\n\n---\n\n**Note**: `std::to_chars()` has `long double` overloads but converts the value to `double`; `std::from_chars()` has no `long double&` overload."
+        note: "Clang 20.1/libc++ supports integer and `float`/`double` input/output and declares `to_chars(long double)`, but does not provide `from_chars(long double&)`. libc++ documents integer support since v7, floating `to_chars` since v14, and floating `from_chars` since v20, while marking P0067R5 partial for long double. Its `long double` output implementation narrows to `double` on platforms where those types differ; `__cpp_lib_to_chars` is absent in this release."
       - tool: MSVC 14.14
         status: partial
-        note: "No support for floating-point types, only integer types."
+        note: "MSVC 19.14/toolset 14.14 supports the integer API; floating-point overloads are unavailable and `__cpp_lib_to_chars` is absent."
       - tool: MSVC 14.15
         status: partial
-        note: "Adds `std::from_chars()` support for `float` and `double`."
+        note: "VS 2017 15.8/toolset 14.15 adds floating-point `from_chars`; the 19.14/toolset 14.14 predates it and has no floating-point overloads."
       - tool: MSVC 14.16
         status: partial
-        note: "Adds shortest round-trip decimal overloads of floating-point `std::to_chars()`, e.g. `\"%.8e\"` and `\"%.16e\"`."
-      - MSVC 14.24
+        note: "VS 2017 15.9/toolset 14.16 adds shortest-round-trip decimal floating-point `to_chars`."
+      - tool: MSVC 14.20
+        status: partial
+        note: "VS 2019 16.0/toolset 14.20 adds shortest hexadecimal and precision hexadecimal floating-point `to_chars` overloads."
+      - tool: MSVC 14.22
+        status: partial
+        note: "VS 2019 16.2/toolset 14.22 adds precision fixed and scientific floating-point `to_chars` overloads; Microsoft's historical conformance notes still list precision general as not yet implemented at this stage."
+      - tool: MSVC 14.24
+        note: "Microsoft lists P0067R5 at VS 2019 16.4/toolset 14.24. MSVC 19.24 supports integer, floating-point, long-double, and precision-general conversions and defines `__cpp_lib_to_chars >= 201611L`."
       - tool: Xcode 10
         status: partial
-        note: "No support for floating-point types, only integer types. Integer conversions require macOS 10.15, iOS 13, tvOS 13 or watchOS 6 or later."
+        note: "Only integer conversions are available."
       - tool: Xcode 14.3
         status: partial
-        note: "Adds support for floating-point types, which require macOS 13.3, iOS 16.3, tvOS 16.3 or watchOS 9.3 or later."
+        note: "Adds floating-point `to_chars` support; Apple's libc++ availability markup requires macOS 13.3, iOS 16.3, tvOS 16.3 or watchOS 9.3 or later. This milestone does not establish floating-point `from_chars` support."
+      - tool: Xcode 27.2
+        status: partial
+        note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 on arm64 supports integer and `float`/`double` conversions and declares `to_chars(long double)`, but `from_chars(long double&)` and `__cpp_lib_to_chars` are unavailable. On arm64, `long double` has the same size and precision as `double`. Apple's deployment minimums are macOS 10.15/iOS 13/tvOS 13/watchOS 6 for integer conversions and macOS 13.3/iOS 16.3/tvOS 16.3/watchOS 9.3 for floating-point conversions."
     ftm:
       - name: __cpp_lib_to_chars
         value: 201611L
