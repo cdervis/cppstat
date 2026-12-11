@@ -1320,14 +1320,22 @@ features:
       - tool: Xcode 12
         note: "Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the shared/weak array API and runtime behavior."
 
-  - desc: "`constexpr` for all member functions of `chrono::duration` and `chrono::time_point`"
+  - desc: "Additional `constexpr` member functions for `chrono::duration` and `chrono::time_point`"
     paper: P0505
     lib: true
+    summary: "Allows more `duration` and `time_point` operations to be used in compile-time expressions."
     support:
-      - GCC 7
-      - Clang 4
-      - MSVC 14.11
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 7.1 supports the duration/time_point constant-expression behavior. Its `__cpp_lib_chrono` is still 201510 there; GCC 7.3 reports the required 201611L value."
+      - tool: Clang 4
+        status: partial
+        note: "Clang 4.0 through 7.0 with libc++ support constexpr `duration` operations, but not constexpr `time_point` operations because `time_point::operator+=` is not constexpr. These releases also lack the `201611L` `__cpp_lib_chrono` value; Clang 3.9 lacks the constexpr duration operations."
+      - tool: Clang 8
+        note: "Clang 8.0 with libc++ supports the duration and time_point constant-expression behavior and reports `__cpp_lib_chrono=201611L`."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0505R0 at VS 2017 15.3/toolset 14.11. MSVC 19.10/toolset 14.10 does not support the constexpr operations; 19.14/toolset 14.14 supports the API but lacks `__cpp_lib_chrono`; 19.20/toolset 14.20 supports the feature and reports 201611L."
+      - tool: Xcode 27.2
+        note: "Apple's current C++ support table lists P0505R0 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the duration and time_point constant-expression behavior and reports `__cpp_lib_chrono=201611L`."
     ftm:
       - name: __cpp_lib_chrono
         value: 201611L
