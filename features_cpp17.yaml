@@ -606,13 +606,24 @@ features:
         value: 201411L
 
   - desc: "`std::invoke()`"
-    paper: N4169
+    paper: [N4169, P0604, LWG2807]
+    summary: "Adds `std::invoke` as a common way to call functions, function objects, and member pointers. Also clarifies the result type and when the call is non-throwing."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        status: partial
+        note: "GCC 6.1 and 6.4 support callable and member-pointer invocation and define `__cpp_lib_invoke=201411L`, but lack LWG 2807's conditional `noexcept`. GCC 7.1 supports the conditional `noexcept` guarantee."
+      - GCC 7
+      - tool: Clang 3.7
+        status: partial
+        note: "Clang 3.7/libc++ supports ordinary and direct object/pointer member-pointer calls, but not calls through `std::reference_wrapper` or LWG 2807's conditional `noexcept`; the feature-test macro is absent. Clang 8.0/libc++ supports the full API, runtime behavior, conditional `noexcept`, and macro."
+      - Clang 8
+      - tool: MSVC 14.0
+        status: partial
+        note: "MSVC 19.0 supports ordinary and direct object/pointer member-pointer calls, but not calls through `std::reference_wrapper` or LWG 2807's conditional `noexcept`; `__cpp_lib_invoke` is absent. MSVC 19.20 supports the full API, runtime behavior, and macro."
+      - MSVC 14.20
+      - tool: Xcode
+        note: "Apple does not give a minimum Xcode release for N4169. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the full API, runtime behavior, conditional `noexcept`, and feature-test macro."
     ftm:
       - name: __cpp_lib_invoke
         value: 201411L
