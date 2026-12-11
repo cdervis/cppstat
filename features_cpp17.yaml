@@ -1134,12 +1134,17 @@ features:
 
   - desc: "`std::make_from_tuple()`"
     paper: P0209
+    summary: "Construct an object from the elements of a tuple or similar object."
     lib: true
     support:
-      - GCC 7
-      - Clang 3.9
-      - MSVC 14.10
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 6.4 lacks `std::make_from_tuple`. GCC 7.1 supports API, C++17 `constexpr`, move-only forwarding, pair-like argument, runtime, and `201606L` macro values. libstdc++'s GCC 7.5 status table lists P0209R2 from 7.1 and the macro at `>=201606L`."
+      - tool: Clang 3.9
+        note: "Clang 3.9, 4.0, and 5.0 with libc++ support `make_from_tuple`, C++17 constexpr, move-only forwarding, and pair-like arguments, but lack `__cpp_lib_make_from_tuple`. Clang 8.0/libc++ 8000 supports the API and defines the `201606L` macro."
+      - tool: MSVC 14.10
+        note: "Microsoft lists P0209R2 at VS 2017 15.0 (MSVC 14.10). MSVC 19.10/toolset 14.10 supports the API and `constexpr` behavior with `/std:c++latest` but lacks the macro. `/std:c++17` is not available before VS 2017 15.3. MSVC 19.14/toolset 14.14 supports the API but lacks the macro; MSVC 19.20 supports the API and runtime behavior and defines `201606L`."
+      - tool: Xcode
+        note: "Apple's C++ support table lists P0209R2 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports API, C++17 `constexpr`, move-only forwarding, pair-like argument, runtime, and `201606L` macro values."
     ftm:
       - name: __cpp_lib_make_from_tuple
         value: 201606L
