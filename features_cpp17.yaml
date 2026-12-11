@@ -959,12 +959,21 @@ features:
 
   - desc: "`std::enable_shared_from_this::weak_from_this()`"
     paper: P0033
+    summary: "Adds `weak_from_this()` to get a non-owning pointer from `enable_shared_from_this`, and clarifies how shared ownership is assigned when an object already has an owner."
     lib: true
     support:
-      - GCC 7
-      - Clang 3.9
-      - MSVC 14.12
-      - Xcode
+      - tool: GCC 7
+        note: "GCC 7.1/libstdc++ 20170502 supports the signature, owner preservation, re-enabling, unowned-object, and destructor behavior and defines the feature-test macro; GCC 6.4 lacks the API and macro."
+      - tool: Clang 3.9
+        note: "Clang 3.9.0/libc++ 3900 supports the signature and runtime ownership behavior, but the macro is absent. Clang 3.8.0/libc++ 3800 lacks the API and macro; Clang 8.0/libc++ 8000 defines the feature-test macro."
+      - tool: MSVC 14.12
+        note: "Microsoft lists P0033R1 at Visual Studio 2017 15.5. MSVC 19.14/toolset 14.14 supports the signature but omits the feature-test macro."
+      - tool: MSVC 14.14
+        note: "MSVC 19.14/toolset 14.14 supports the API but omits the feature-test macro."
+      - tool: MSVC 14.20
+        note: "MSVC 19.20/toolset 14.20 supports the runtime ownership behavior and defines `__cpp_lib_enable_shared_from_this=201603L`."
+      - tool: Xcode
+        note: "Xcode 27.2 / Apple Clang 21.0.0 / libc++ 220106 supports the signature, runtime ownership, and feature-test macro."
     ftm:
       - name: __cpp_lib_enable_shared_from_this
         value: 201603L
