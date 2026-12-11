@@ -505,27 +505,29 @@ features:
 
   - desc: "Deduction guides for the standard library"
     paper: [P0433, P0739]
-    summary: "Class template argument deduction works for the standard library's class templates, such as `std::vector v{1, 2, 3}`."
+    summary: "Let standard-library pairs, containers, and locking types infer their template arguments from constructor arguments."
     lib: true
     support:
       - tool: GCC 7
         status: partial
-        note: "Only the utility types (`pair`, `tuple`, `array`, `optional`, `function`, `lock_guard`, `weak_ptr`) have deduction guides."
+        note: "GCC 7.1 supports the listed deduction guides except P0739's `variant` copy deduction and `scoped_lock(adopt_lock, mutex)` cases."
       - tool: GCC 8
         status: partial
-        note: "Adds the sequence containers, associative containers and strings. The `priority_queue` guide is missing."
+        note: "GCC 8.1 adds deduction guides for sequence containers, associative containers, strings, and the P0739 variant/scoped-lock cases. Queue/stack container guides and `priority_queue(Compare, Container)` are supported by GCC 8.4."
       - GCC 9
       - tool: Clang 7
         status: partial
-        note: "Only the sequence containers, container adaptors and strings have deduction guides."
+        note: "libc++ 7.0 supports deduction guides for sequence containers, adaptors, pair, tuple, array, optional, lock_guard, and P0739's variant-copy and scoped-lock cases. Guides for `std::function`, `weak_ptr`, and associative-container pair lists are missing."
       - tool: Clang 9
         status: partial
-        note: "Adds the associative containers."
+        note: "libc++ 9.0 supports associative-container pair-list guides; guides for `std::function` and `weak_ptr` are supported by Clang 11/libc++ 11."
       - Clang 11
       - tool: MSVC 14.14
         status: partial
-        note: "The `std::map` and `std::unordered_map` guides from a list of pairs are missing."
+        note: "MSVC 19.14 does not support deduction for `std::map` and `std::unordered_map` from a list of `std::pair` values; MSVC 19.25 supports both sets of deduction guides."
       - MSVC 14.25
+      - tool: Xcode
+        note: "Xcode 27.2 / Apple Clang 21.0 with libc++ 220106 supports deduction guides for pair, utility, sequence, associative, and adaptor types, plus the P0739 variant-copy and scoped-lock cases."
     keywords: ["CTAD"]
 
   - desc: "`std::void_t`"
