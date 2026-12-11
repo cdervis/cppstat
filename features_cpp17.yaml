@@ -1206,25 +1206,34 @@ features:
   - desc: "[Extending memory management tools](https://cppreference.com/cpp/memory#Uninitialized_storage)"
     paper: P0040
     lib: true
+    summary: "Adds functions to destroy objects and to create or move objects in raw memory."
     support:
-      - GCC 7
+      - tool: GCC 7
+        note: "GCC 6.4 lacks the P0040 algorithms; GCC 7.1 supports API and runtime behavior but lacks `__cpp_lib_raw_memory_algorithms`. The macro is also absent in GCC 7.2–7.4 and 8.1–8.3; GCC 7.5, 8.4, and 9.1 builds define `201606L`."
       - tool: Clang 4
         status: partial
-        note: "The parallel versions (`std::execution::par`) are not implemented. ([Issue](https://github.com/llvm/llvm-project/issues/103640))"
+        note: "libc++ 4 provides the serial overloads, but not the `ExecutionPolicy` overloads. libc++'s current status table marks the paper complete starting in version 24. ([Issue](https://github.com/llvm/llvm-project/issues/103640))"
       - tool: Clang 24
-        note: "The parallel overloads require libc++ experimental features (`-fexperimental-library`)."
-      - MSVC 14.11
+        note: "libc++'s status table marks P0040R3 complete in version 24; the `ExecutionPolicy` overloads are gated behind experimental PSTL support and require `-fexperimental-library`."
+      - tool: MSVC 14.11
+        note: "Microsoft lists P0040R3 at VS 2017 15.3 (MSVC 14.11). MSVC 19.10/toolset 14.10 lacks the P0040 algorithms; 19.14/toolset 14.14 supports the serial API but lacks the macro; 19.20 supports the API and defines the `201606L` feature-test macro."
       - tool: Xcode 15
         status: partial
-        note: "The parallel versions (`std::execution::par`) are not implemented yet. ([Issue](https://github.com/llvm/llvm-project/issues/103640))"
+        note: "Apple's support table lists P0040R3 without a minimum Xcode release. Xcode 27.2 / Apple Clang 21.0 / libc++ 220106 supports the serial API, runtime, and feature-test macro values; the `ExecutionPolicy` overloads remain unavailable, even with `-fexperimental-library`."
     ftm:
       - name: __cpp_lib_raw_memory_algorithms
         value: 201606L
     keywords:
       [
+        "std::destroy_at",
         "std::destroy",
+        "std::destroy_n",
         "std::uninitialized_move",
+        "std::uninitialized_move_n",
+        "std::uninitialized_value_construct",
+        "std::uninitialized_value_construct_n",
         "std::uninitialized_default_construct",
+        "std::uninitialized_default_construct_n",
       ]
 
   - desc: "`std::shared_ptr::weak_type`"
