@@ -879,8 +879,12 @@ features:
       - GCC 7
       - tool: Clang 19
         status: partial
-        note: "Implements `std::hermite()`, but the other mathematical special function families are missing. ([Issue](https://github.com/llvm/llvm-project/issues/99939))"
-      - MSVC 14.14
+        note: "Clang 19.1/libc++ 190100 and Clang 22.1/libc++ 220100 expose only `std::hermite()` among the 21 function families; the feature-test macro is absent in both. ([Issue](https://github.com/llvm/llvm-project/issues/99939))"
+      - tool: MSVC 14.14
+        note: "MSVC 19.14/toolset 14.14 provides all 21 function families but lacks `__cpp_lib_math_special_functions`; MSVC 19.20 supports the API and defines the feature-test macro."
+      - tool: Xcode 27.2
+        status: partial
+        note: "Apple Clang 21.0.0/libc++ 220106 provides only `std::hermite()` among the 21 function families; `__cpp_lib_math_special_functions` is absent."
     ftm:
       - name: __cpp_lib_math_special_functions
         value: 201603L
