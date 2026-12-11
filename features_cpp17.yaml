@@ -532,12 +532,17 @@ features:
 
   - desc: "`std::void_t`"
     paper: N3911
+    summary: "Adds a helper used by templates to check whether a type or expression is valid."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.6
-      - MSVC 14.0
-      - Xcode
+      - tool: GCC 6
+        note: "GCC 6.1 supports the alias-template and SFINAE behavior and defines the macro; GCC 5.4 lacks the alias template."
+      - tool: Clang 3.6
+        note: "Clang 3.6/libc++ supports `std::void_t`; `__cpp_lib_void_t` is absent through Clang 3.9 and present in Clang 4.0/libc++."
+      - tool: MSVC 14.0
+        note: "MSVC 19.0 supports `std::void_t`; the feature-test macro is absent through MSVC 19.14 and present by MSVC 19.20."
+      - tool: Xcode
+        note: "Xcode 27.2 / Apple Clang 21.0 supports `std::void_t` and its feature-test macro."
     ftm:
       - name: __cpp_lib_void_t
         value: 201411L
