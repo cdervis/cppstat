@@ -587,12 +587,20 @@ features:
 
   - desc: "Cleaning-up `noexcept` in the library"
     paper: N4258
+    summary: "Clarifies when standard containers can throw during moves or swaps, based on their memory allocators and other policies. Adds a property describing when allocator instances are interchangeable."
     lib: true
     support:
-      - GCC 6
-      - Clang 3.7
-      - MSVC 14.0
-      - Xcode 26.4
+      - tool: GCC 6
+        note: "GCC 6.1 and 6.4 provide the allocator trait and the specified container `noexcept` guarantees and define the macro; GCC 5.4 lacks the trait."
+      - tool: Clang 3.7
+        status: partial
+        note: "libc++ 3.7 provides `is_always_equal` but does not give vector and string move assignment the required `noexcept` guarantee when the allocator explicitly says it is always equal. The feature-test macro is absent, and Clang 3.6/libc++ lacks the trait."
+      - tool: Clang 21
+        note: "libc++ reports complete N4258 support starting at version 21. Clang 21.1/libc++ 210100 supports the allocator traits and `noexcept` guarantees and defines the macro."
+      - tool: MSVC 14.0
+        note: "Microsoft lists N4258 for Visual Studio 2015. MSVC 19.0 / STL 650 supports the allocator traits and `noexcept` guarantees; the macro is absent in 19.0 and 19.14, and present by 19.20."
+      - tool: Xcode 26.4
+        note: "Apple requires Xcode 26.4 for N4258. Xcode 27.2 supports the allocator traits and `noexcept` guarantees. Vector and string swap may provide stronger `noexcept` guarantees for a stateful, non-propagating allocator."
     ftm:
       - name: __cpp_lib_allocator_traits_is_always_equal
         value: 201411L
