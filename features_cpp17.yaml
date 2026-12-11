@@ -697,12 +697,19 @@ features:
 
   - desc: "Minimal incomplete type support for `std::forward_list`, `std::list` and `std::vector`"
     paper: N4510
+    summary: "Allows `std::forward_list`, `std::list`, and `std::vector` to be declared before their element type is fully defined, subject to allocator and usage requirements."
     lib: true
     support:
-      - GCC 3
-      - Clang 3.6
-      - MSVC 12.0
-      - Xcode
+      - tool: GCC 3
+        status: partial
+        note: "libstdc++ lists N4510 from GCC 3.0, but `std::forward_list` is not available in GCC 3.x, so that milestone covers only the older `list` and `vector` support."
+      - tool: GCC 4.6
+        note: "GCC 4.6 adds `std::forward_list`, completing the paper's three-container scope. All three containers support recursive incomplete-type use by GCC 4.7.1. The feature macro is absent in GCC 6.1 and present in GCC 6.2 and 6.4, matching libstdc++'s stated macro floor of 6.2."
+      - tool: Clang 3.6
+        note: "libc++ lists N4510 complete from version 3.6. Clang 3.6 and 3.7 support incomplete element types in all three containers; the feature-test macro is absent through Clang 7.0 and present by Clang 8.0."
+      - tool: MSVC 12.0
+        note: "Microsoft lists N4510 in Visual Studio 2013. MSVC 19.0 and 19.14 support incomplete element types in the three containers; the feature-test macro is absent in those releases and present in 19.20."
+      - Xcode 27.2
     ftm:
       - name: __cpp_lib_incomplete_container_elements
         value: 201505L
