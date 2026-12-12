@@ -168,6 +168,7 @@ features:
   - desc: "Require `[u]intptr_t`"
     paper: P3248
     lib: true
+    support: [GCC 17]
 
   - desc: "Better shifting"
     paper: P3793
