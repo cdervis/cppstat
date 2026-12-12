@@ -308,3 +308,6 @@ features:
       - tool: GCC 17
         status: partial
         note: "No `std::simd` overloads provided."
+      - tool: Clang 24
+        status: partial
+        note: "No `std::simd` overloads provided."
