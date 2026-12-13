@@ -13,10 +13,12 @@ features:
 
   - desc: "Clarify the behavior of floating-point overflow"
     paper: P3899
+    summary: "Floating-point overflow and invalid operations (e.g. `inf * 0`) are well-defined, but not allowed in constant expressions."
     support: [GCC 12]
 
   - desc: "Defaulting Postfix Increment and Decrement Operations"
     paper: P3668
+    summary: "`operator++(int) = default;` can be used, which delegates to `operator++();`."
     support:
       - Clang 24
       - tool: R++ 2026.3
@@ -25,6 +27,7 @@ features:
 
   - desc: "Adding restrictions to defaulted assignment operator functions"
     paper: P2953
+    summary: "Weird defaulted assignments like `T& operator=(const T&) && = default` are ill-formed."
     support:
       - GCC 17
       - tool: R++ 2026.3
@@ -51,6 +54,7 @@ features:
 
   - desc: "More named universal character escapes"
     paper: P3733
+    summary: "More aliases are accepted, such as `\N{SHY}`, equal to `\N{SOFT HYPHEN}`."
     support: [GCC 17, Clang 23]
     ftm:
       - name: __cpp_named_character_escapes
@@ -86,6 +90,7 @@ features:
 
   - desc: "Consteval-only Values for C++26"
     paper: P4101
+    summary: "`std::meta::info` null reflection objects can now exist at runtime."
     ftm:
       - name: __cpp_consteval
         value: 202606L
@@ -119,7 +124,7 @@ features:
       - name: __cpp_lib_simd
         value: 202606L
 
-  - desc: "The unexpected in `std::expected`"
+  - desc: "`std::expected::has_error()`"
     paper: P3798
     lib: true
     support: [Clang 24]
@@ -149,6 +154,7 @@ features:
 
   - desc: "Fix the default floating-point representation in `std::to_chars()` and `std::format()`"
     paper: P3505
+    summary: "`std::to_chars()` now always chooses fixed notation within a certain range, rather than the shortest output string."
     lib: true
     ftm:
       - name: __cpp_lib_to_chars
@@ -172,6 +178,7 @@ features:
 
   - desc: "Better shifting"
     paper: P3793
+    summary: "`std::shl()` and `std::shr()` accept any shift amount without UB, including negative amounts."
     lib: true
     support:
       - tool: GCC 17
@@ -198,6 +205,7 @@ features:
 
   - desc: "Bit permutations"
     paper: P3104
+    summary: "`std::bit_reverse()`, `std::bit_repeat()`, `std::bit_compress()`, and `std::bit_expand()`."
     lib: true
     ftm:
       - name: __cpp_lib_bitops
@@ -220,6 +228,7 @@ features:
 
   - desc: "Better Lookups for `std::map`, `std::unordered_map`, and `std::flat_map`"
     paper: P3091
+    summary: "`lookup()` member function for associative containers that returns `std::optional<T&>`."
     lib: true
     ftm:
       - name: __cpp_lib_map_lookup
@@ -227,6 +236,7 @@ features:
 
   - desc: "`constexpr` pointer tagging"
     paper: P3125
+    summary: "`std::pointer_tag_pair<Ptr, TagT>` packs a few bits of data into unused pointer bits."
     lib: true
     ftm:
       - name: __cpp_lib_pointer_tag_pair
@@ -243,6 +253,7 @@ features:
 
   - desc: "Library Wording Changes for Defaulted Postfix Increment and Decrement Operations"
     paper: P3785
+    summary: "Applies `operator++(int) = default;` throughout the standard library."
     lib: true
 
   - desc: "Prevent out-of-thin-air values in the memory model"
@@ -250,6 +261,7 @@ features:
 
   - desc: "`Oo`... adding a coherent character sequence to begin octal-literals"
     paper: P0085
+    summary: "New octal literals like `0o123` replace the now deprecated `0123` form."
     ftm:
       - name: __cpp_0o_octals
         value: 202611L
@@ -257,9 +269,11 @@ features:
 
   - desc: "Deduced return types for defaulted operator functions"
     paper: P2952
+    summary: "More defaulted operators can have deduced return type, like `auto operator==(const T&) const = default;`."
 
   - desc: "`break label;` and `continue label;`"
     paper: P3568
+    summary: "Labels in `break` and `continue` let you specify a loop or `switch`, like `label: while(true) break label;`."
     ftm:
       - name: __cpp_break_label
         value: 202611L
@@ -278,6 +292,7 @@ features:
 
   - desc: "`std::any_view`"
     paper: P3411
+    summary: "A type-erased view over any range."
     lib: true
     ftm:
       - name: __cpp_lib_any_view
@@ -297,7 +312,7 @@ features:
       - name: __cpp_lib_optional
         value: 202611L
 
-  - desc: "Carry-less product: `std::clmul`"
+  - desc: "`std::clmul()` and `std::widening_clmul()`"
     paper: P3642
     lib: true
     ftm:
