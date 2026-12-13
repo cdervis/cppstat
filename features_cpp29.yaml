@@ -54,7 +54,7 @@ features:
 
   - desc: "More named universal character escapes"
     paper: P3733
-    summary: "More aliases are accepted, such as `\N{SHY}`, equal to `\N{SOFT HYPHEN}`."
+    summary: 'More aliases are accepted, such as `\N{SHY}`, equal to `\N{SOFT HYPHEN}`.'
     support: [GCC 17, Clang 23]
     ftm:
       - name: __cpp_named_character_escapes
