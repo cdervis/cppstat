@@ -1870,6 +1870,7 @@ features:
   - desc: "Signed and unsigned character types in random number generation"
     paper: P4037
     lib: true
+    support: [MSVC 14.53]
 
   - desc: "Detect replaceability of the contract-violation handler"
     paper: P3886
